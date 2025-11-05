@@ -1,0 +1,31 @@
+const express = require('express');
+const morgan = require('morgan');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Log requests
+app.use(morgan('dev'));
+
+// Serve Travlr mockups from the /public folder
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Send index.html when visiting "/"
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+}// Test routes
+app.get('/api/ping', (req, res) => res.json({ ok: true, time: Date.now() }));
+app.get('/api/echo', (req, res) => {
+  const msg = req.query.msg || 'no message';
+  res.json({ ok: true, echo: msg, at: new Date().toISOString() });
+});
+
+// Handle 404
+app.use((req, res) => res.status(404).send('Not Found'));
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Express is running at http://localhost:${PORT}`);
+});
+
