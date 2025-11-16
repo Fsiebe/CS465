@@ -1,0 +1,23 @@
+[
+  {
+    "code": "SEA01",
+    "name": "Sea Sound Resort",
+    "image": "sea-sound.jpg",
+    "resort": "Sea Sound",
+    "length": 7,
+    "perPerson": 1299,
+    "start": "2026-01-10",
+    "description": "All-inclusive seaside escape with snorkeling and sunset sails."
+  },
+  {
+    "code": "RM01",
+    "name": "Rooms Deluxe",
+    "image": "rooms.png",
+    "resort": "Rooms Deluxe",
+    "length": 5,
+    "perPerson": 899,
+    "start": "2026-02-14",
+    "description": "City break with curated food tours and museum passes."
+  }
+]
+
