@@ -1,6 +1,9 @@
+const apiRouter = require('./app_api/routes/trips');
+
 const express = require('express');
 const morgan = require('morgan');
 const path = require('path');
+require('./app_server/models/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +31,7 @@ const travelRouter = require('./app_server/routes/travel');
 // Use routes
 app.use('/', indexRouter);
 app.use('/', travelRouter);
+app.use('/api', apiRouter);
 
 app.listen(PORT, () => {
   console.log(`Express is running at http://localhost:${PORT}`);

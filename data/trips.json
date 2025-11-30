@@ -2,21 +2,21 @@
   {
     "code": "SEA01",
     "name": "Sea Sound Resort",
-    "image": "sea-sound.jpg",
+    "length": "7 nights",
+    "start": "2026-01-10T00:00:00.000Z",
     "resort": "Sea Sound",
-    "length": 7,
-    "perPerson": 1299,
-    "start": "2026-01-10",
+    "perPerson": "$1299",
+    "image": "sea-sound.jpg",
     "description": "All-inclusive seaside escape with snorkeling and sunset sails."
   },
   {
     "code": "RM01",
     "name": "Rooms Deluxe",
-    "image": "rooms.png",
+    "length": "5 nights",
+    "start": "2026-02-14T00:00:00.000Z",
     "resort": "Rooms Deluxe",
-    "length": 5,
-    "perPerson": 899,
-    "start": "2026-02-14",
+    "perPerson": "$899",
+    "image": "rooms.png",
     "description": "City break with curated food tours and museum passes."
   }
 ]
