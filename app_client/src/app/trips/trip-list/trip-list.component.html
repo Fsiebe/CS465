@@ -1,0 +1,20 @@
+<h1>Admin Trips</h1>
+
+<button (click)="onAddNewTrip()">+ Add New Trip</button>
+
+<div class="trip-list">
+  <app-trip-card
+    *ngFor="let t of trips"
+    [trip]="t"
+    (click)="onTripSelected(t)">
+  </app-trip-card>
+</div>
+
+<div *ngIf="selectedTrip">
+  <app-trip-edit
+    [trip]="selectedTrip"
+    (saved)="onTripSaved()"
+    (cancel)="onCancelEdit()">
+  </app-trip-edit>
+</div>
+

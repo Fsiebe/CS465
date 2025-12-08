@@ -1,0 +1,41 @@
+<div class="trip-edit">
+  <h2>{{ trip._id ? 'Edit Trip' : 'Add New Trip' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <label>Code:
+      <input [(ngModel)]="trip.code" name="code" required />
+    </label>
+
+    <label>Name:
+      <input [(ngModel)]="trip.name" name="name" required />
+    </label>
+
+    <label>Length:
+      <input [(ngModel)]="trip.length" name="length" required />
+    </label>
+
+    <label>Start:
+      <input [(ngModel)]="trip.start" name="start" required />
+    </label>
+
+    <label>Resort:
+      <input [(ngModel)]="trip.resort" name="resort" required />
+    </label>
+
+    <label>Per Person:
+      <input [(ngModel)]="trip.perPerson" name="perPerson" required />
+    </label>
+
+    <label>Image:
+      <input [(ngModel)]="trip.image" name="image" />
+    </label>
+
+    <label>Description:
+      <textarea [(ngModel)]="trip.description" name="description"></textarea>
+    </label>
+
+    <button type="submit">Save</button>
+    <button type="button" (click)="onCancel()">Cancel</button>
+  </form>
+</div>
+

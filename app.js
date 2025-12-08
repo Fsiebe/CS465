@@ -1,42 +1,43 @@
-const apiRouter = require('./app_api/routes/trips');
-
 const express = require('express');
-const morgan = require('morgan');
 const path = require('path');
+const logger = require('morgan');
+const hbs = require('hbs');
+const cors = require('cors');
+
+// connect to MongoDB
 require('./app_server/models/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Log requests
-app.use(morgan('dev'));
+// allow Angular (localhost:4200) to call this API (localhost:3000)
+app.use(cors());
 
-// Serve Travlr mockups from the /public folder
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Send index.html when visiting "/"
-
-// Test routes
-const hbs = require('hbs');
-
-// Set up Handlebars
+// view engine setup for the public site
+app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
-app.set('views', path.join(__dirname, 'app_server', 'views'));
 
-// Import routes
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ----- EXPRESS WEB ROUTES -----
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
 
-// Use routes
 app.use('/', indexRouter);
 app.use('/', travelRouter);
-app.use('/api', apiRouter);
 
+// ----- API ROUTES -----
+const tripsApiRouter = require('./app_api/routes/trips');
+app.use('/api', tripsApiRouter);
+
+// ----- START SERVER -----
 app.listen(PORT, () => {
   console.log(`Express is running at http://localhost:${PORT}`);
 });
 
-
-
+module.exports = app;
 

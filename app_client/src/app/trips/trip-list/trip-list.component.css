@@ -1,0 +1,10 @@
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.trip-list h2 {
+  margin-bottom: 20px;
+}
+
