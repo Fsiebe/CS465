@@ -6,6 +6,8 @@ const cors = require('cors');
 
 // connect to MongoDB
 require('./app_server/models/db');
+require('./app_server/models/travlr'); // Trip model (already used)
+require('./app_api/models/user');      // User model (NEW)
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +34,10 @@ app.use('/', travelRouter);
 
 // ----- API ROUTES -----
 const tripsApiRouter = require('./app_api/routes/trips');
+app.use('/api', tripsApiRouter);
+const authApiRouter = require('./app_api/routes/auth');
+
+app.use('/api', authApiRouter);
 app.use('/api', tripsApiRouter);
 
 // ----- START SERVER -----

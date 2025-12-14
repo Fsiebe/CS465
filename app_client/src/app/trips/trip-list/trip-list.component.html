@@ -1,20 +1,21 @@
-<h1>Admin Trips</h1>
+<app-login *ngIf="!auth.isLoggedIn()"></app-login>
 
-<button (click)="onAddNewTrip()">+ Add New Trip</button>
+<div *ngIf="auth.isLoggedIn()">
 
-<div class="trip-list">
+  <button (click)="onAddNewTrip()">Add Trip</button>
+
   <app-trip-card
-    *ngFor="let t of trips"
-    [trip]="t"
-    (click)="onTripSelected(t)">
+    *ngFor="let trip of trips"
+    [trip]="trip"
+    (selected)="onTripSelected(trip)">
   </app-trip-card>
-</div>
 
-<div *ngIf="selectedTrip">
   <app-trip-edit
+    *ngIf="selectedTrip"
     [trip]="selectedTrip"
     (saved)="onTripSaved()"
     (cancel)="onCancelEdit()">
   </app-trip-edit>
+
 </div>
 

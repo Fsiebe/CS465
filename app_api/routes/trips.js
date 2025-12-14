@@ -1,3 +1,5 @@
+const { requireAuth } = require('../middleware/auth');
+
 // app_api/routes/trips.js
 const express = require('express');
 const router = express.Router();
